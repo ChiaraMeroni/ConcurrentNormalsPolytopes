@@ -6,6 +6,12 @@ We prove that every three-dimensional convex polytope has a regular interior poi
 
 The present manuscript gives a complete treatment of the three-dimensional case. An extended version, including results in higher dimensions, is in preparation. In light of recent AI-assisted developments on this problem, we have decided to make the current version available to the mathematical community in the meantime.
 
+## Interactive examples
+
+How many normals pass through a given point? On the [interactive website](https://chiarameroni.github.io/ConcurrentNormalsPolytopes/), you can move the point inside a convex body in two or three dimensions and watch normals appear and disappear.
+
+The website, including the code for the interactive figures, was generated using GPT Astra 6.3.
+
 
 ## Copyright
 
