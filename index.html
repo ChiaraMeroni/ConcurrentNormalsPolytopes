@@ -343,6 +343,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 */
 
+#proof10{font-weight:700;color:#3d5642;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:inherit}
+#proof10:hover{color:#763d34}
+#bound10{width:min(590px,calc(100% - 28px));line-height:1.47}
+#bound10 .ineq{font-family:Georgia,serif;font-size:1.1em;text-align:center;color:#344c39}
+#bound10 .coordinates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding:10px 12px;background:#edf1e9;border-radius:10px;font-family:Georgia,serif}
+#bound10 h3{margin-top:1em}
+#bound10 p{margin-top:.64em}
+@media(max-width:480px){#bound10{padding:21px}#bound10 .coordinates{font-size:.9rem;padding:9px 6px;gap:5px}#bound10 .ineq{font-size:1em}}
+@media(max-width:800px){#bodies{width:min(100%,460px)}}
+@media(min-width:801px) and (max-width:1040px){.switchRow #bodies{gap:5px}.switchRow #bodies button{padding:9px 10px;gap:6px;font-size:.9rem}}
 .switchRow,#dimension,#bodies,#choices3{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
 .switchRow{gap:12px 21px;margin:0 auto 1.45rem}
 .switchRow #shapes{margin:0}
@@ -372,6 +382,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .contact{--color:#e09aa9;--rim:#973d65}
 #probe3{max-width:649px;color:#404536}
 #choices3{gap:8px;flex:none}
+#choices3.regularPositions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,380px)}
+#choices3.regularPositions button{flex-direction:column;gap:2px;padding:8px 4px}
+#choices3.regularPositions button:last-child:nth-child(odd){grid-column:auto}
+#choices3.regularPositions small{font-size:.82em;color:var(--muted)}
+@media(max-width:540px){#choices3.regularPositions{gap:5px;margin-inline:auto}#choices3.regularPositions button{font-size:clamp(.76rem,3.7vw,.875rem)}}
+@media(max-width:435px){.switchRow #bodies button[data-solid=tetra10],.switchRow #bodies button[data-solid=regular]{gap:3px;font-size:clamp(.78rem,3.35vw,.87rem)}}
+@media(max-width:360px){.switchRow #bodies button[data-solid=tetra10] svg,.switchRow #bodies button[data-solid=regular] svg{display:none}}
 #choices3 button{font-size:.925rem;padding:10px 15px}
 #choices3 button[aria-pressed=true]{border-color:var(--ink);background:#ebe2e2}
 #guide3 .key{display:flex}
@@ -422,7 +439,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div id="bodies" role="group" hidden aria-label="Choose a solid">
 <button data-solid="ellipsoid"><svg viewBox="0 0 28 24"><ellipse cx="14" cy="12" rx="12" ry="8"/><ellipse cx="14" cy="12" rx="5" ry="8"/><path d="M2 12Q14 19 26 12"/></svg>Ellipsoid</button>
 <button data-solid="width3"><svg viewBox="0 0 28 24"><path d="M14 2C19 2 26 12 24 17S4 22 4 16 9 2 14 2Z M14 2Q5 14 13 20 M4 14Q12 19 24 14"/><path d="M1 4v16M27 4v16" stroke-dasharray="2 3"/></svg>Constant width</button>
-<button data-solid="tetrahedron"><svg viewBox="0 0 28 24"><path d="M2 17 11 2l15 15-11 5Z M11 2l4 20"/><path d="M2 17H26" stroke-dasharray="2 3"/></svg>Tetrahedron</button>
+<button data-solid="tetra10"><svg viewBox="0 0 28 24"><path d="M3 5 24 2 25 22 3 18Z M3 5l22 17"/><path d="M3 18 24 2" stroke-dasharray="2 3"/></svg>Tetrahedron · max 10</button>
 <button data-solid="regular"><svg viewBox="0 0 28 24"><path d="M2 17 14 2l12 15-12 5Z M14 2v20"/><path d="M2 17H26" stroke-dasharray="2 3"/></svg>Regular tetrahedron</button>
 </div>
 <div id="shapes" role="group" aria-label="Choose a shape">
@@ -485,9 +502,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </section>
 </div>
 <section id="experiment3" hidden class="explore">
- <div class="experiment"><div class="light"><svg><use href="#bulb"/></svg></div><div><h3>Try it</h3><p id="probe3"></p></div></div>
+ <div class="experiment"><div class="light"><svg><use href="#bulb"/></svg></div><div><h3>Try it</h3><p><span id="probe3"></span> <button id="proof10" hidden>Why at most 10?</button></p></div></div>
  <div id="choices3" role="group" aria-label="Example positions in space"></div>
 </section>
+<dialog id="bound10" aria-labelledby="boundTitle">
+ <button class="close" aria-label="Close the proof"><svg><use href="#close"/></svg></button>
+ <h2 id="boundTitle">Why at most 10?</h2>
+ <p>There are 14 places to look for normal bases. Each of the 4 vertices, 6 open edges and 4 open triangles can contribute at most one, since the base has to be the orthogonal projection of <i>y</i> onto its affine span.</p>
+ <p>Let us see why at least four of them are always missing for this tetrahedron.</p>
+ <p class="coordinates"><span><i>A</i> = (−7, −2, −2)</span><span><i>B</i> = (−3, 2, 0)</span><span><i>C</i> = (3, 2, 0)</span><span><i>D</i> = (7, −2, 2)</span></p>
+ <h3>Which two can we rule out?</h3>
+ <p>Write <i>y</i> = <i>aA</i> + <i>bB</i> + <i>cC</i> + <i>dD</i> in barycentric coordinates. All four coefficients are positive.</p>
+ <p>For either <b><i>B</i></b> or <b><i>AB</i></b> to carry a base we need</p>
+ <p class="ineq">⟨<i>y</i> − <i>B</i>, <i>A</i> − <i>B</i>⟩ / 4 = 9<i>a</i> − 6<i>c</i> − 7<i>d</i> ≥ 0.</p>
+ <p>Indeed, if the projection onto the line <i>AB</i> lands beyond <i>B</i>, it misses the edge and the plane through <i>B</i> perpendicular to <i>y</i> − <i>B</i> cuts the tetrahedron.</p>
+ <p>Now let <i>M</i> = (2, 0, 1) be the midpoint of <i>BD</i>. Notice that <i>CM</i> is perpendicular to <i>BD</i>. For either <b><i>BD</i></b> or <b><i>BCD</i></b> to carry a base we need</p>
+ <p class="ineq">⟨<i>y</i> − <i>B</i>, <i>C</i> − <i>M</i>⟩ = −10<i>a</i> + 6<i>c</i> ≥ 0.</p>
+ <p>For the edge this is the supporting plane condition tested at <i>C</i>. For the triangle it says that the projection onto its plane lies on the same side of <i>BD</i> as <i>C</i>.</p>
+ <p>But the two expressions add up to <b>−<i>a</i> − 7<i>d</i> &lt; 0</b>! So we lose at least one of the two pairs.</p>
+ <h3>And two more for free!</h3>
+ <p>A half-turn about the second coordinate axis exchanges <i>A</i> with <i>D</i> and <i>B</i> with <i>C</i>. Applying the same argument to the rotated point rules out <b><i>C</i> and <i>CD</i></b> or <b><i>AC</i> and <i>ABC</i></b>. All four missing places are distinct.</p>
+ <p>That leaves at most <b>14 − 4 = 10</b>. At <i>y</i> = (0, ¾, 0), all four triangles, the edges <i>AC</i>, <i>AD</i>, <i>BC</i>, <i>BD</i> and the vertices <i>A</i> and <i>D</i> contribute. Try (0, −4/3, 0) for ten normals with all four vertices!</p>
+</dialog>
 <dialog id="guide3" aria-labelledby="guide3Title">
  <button class="close" aria-label="Close 3D guide"><svg><use href="#close"/></svg></button>
  <h2 id="guide3Title">Normals in space</h2>
@@ -1205,6 +1241,9 @@ function tetra(P){
  }
  return {P,faces,edges,bases};
 }
+// A half-turn about the second axis exchanges A with D and B with C.
+// The two independent exclusions in the proof bound the count by 10.
+// Use the same projection and support tests as for the regular tetrahedron.
 // Smooth constant-width surface in inverse Gauss coordinates.
 // h(n)=1+alpha*n1*n2*n3. For unit n, X(n)-X(-n)=2n.
 // Write p=n1*n2*n3 and q=sum_{i<j} n_i^2 n_j^2. The principal radii
@@ -1349,8 +1388,8 @@ const width3=(()=>{
 
 const bodies={
  width3,
+ tetra10:tetra([[-7,-2,-2],[-3,2,0],[3,2,0],[7,-2,2]]),
  ellipsoid:{axes,bases:ellipsoid},
- tetrahedron:tetra([[-1.7,-.98,-.72],[1.65,-.95,-.72],[-.5,1.37,-.72],[-.5,-1.39,.7]]),
  regular:tetra([[0,0,1.65],[0,Math.sqrt(2)*1.1,-.55],[-.55*Math.sqrt(6),-.55*Math.sqrt(2),-.55],[.55*Math.sqrt(6),-.55*Math.sqrt(2),-.55]])
 };
 function chord(body,p,d){
@@ -1382,10 +1421,10 @@ const mat={
  prompt:'Rotate the body between the dashed lines. Hover over a base or tap it to find its partner. Why do the two distances always add up to 2?' },
  ellipsoid:{name:'Ellipsoid', camera:[.62,.39], positions:[['6 normals',[.12,.08,.06]],['4 normals',[.55,.16,.13]],['2 normals',[1,.2,.1]],['Center',[0,0,0]]],
  prompt:'Move to the center. The shortest axis gives two minima and the longest gives two maxima. What happens at the ends of the middle axis?'},
- tetrahedron:{name:'Tetrahedron',camera:[.744,-.17],positions:[['14 normals',[-.1,-.1,0]],['12 normals',[.3,-.1,0]],['10 normals',[.2,.4,-.1]]],
- prompt:'Switch from 14 to 12 to 10 normals. Which faces lose a minimum? Look for the saddle that disappears with it.'},
- regular:{name:'Regular tetrahedron',camera:[.74,.36],positions:[['Center',[0,0,0]],['Near a vertex',[.03,.07,1.1]],['Near a face',[.25,-.12,-.41]]],
- prompt:'Four faces, six edges and four vertices. Can you move the point so that one of them no longer gives a normal?'}
+ tetra10:{name:'Tetrahedron',camera:[1.59,.422],positions:[['10 normals',[0,.75,0]],['8 normals',[1.4,-.4,.4]],['6 normals',[0,0,0]],['10 again',[0,-4/3,0]]],
+ prompt:'Compare the two positions with ten normals. How many bases lie at vertices each time?'},
+ regular:{name:'Regular tetrahedron',camera:[.74,.36],positions:[['14 normals',[0,0,0],'Center'],['14 normals',[.03,.07,1.1],'Near a vertex'],['14 normals',[.25,-.12,-.41],'Near a face']],
+ prompt:'Move the point as close to a vertex as you like. Why do all four faces, six edges and four vertices still contribute a normal?'}
 };
 const colors={min:['#388669','#58b595','#235e4a'],saddle:['#886087','#b498bd','#68406b'],max:['#b68018','#f6d875','#815b0d'],merge:['#bc5477','#ebaac1','#963858']};
 const titles={min:'Minimum',saddle:'Saddle',max:'Maximum',merge:'Merger'};
@@ -1431,7 +1470,15 @@ const visible=b=>!body.faces?dot(b.n,W())>=-1e-9:body.faces.some(f=>f.visible&&b
 function solve(){
  items=body.bases(point).map(b=>({...b,r:sqrt(sq(sub(b.p,point)))})).sort((a,b)=>a.r-b.r);
  lo=items[0].r**metric;hi=items.at(-1).r**metric;
- for(const [i,b] of items.entries())b.letter=String.fromCharCode(97+i);
+ let k=0;
+ for(const b of items){
+  if(name==='tetra10'){
+   const tag=b.ids.map(i=>'ABCD'[i]).join('');
+   b.feature+=' '+tag;
+   if(b.ids.length===1){b.letter=tag;continue}
+  }
+  b.letter=String.fromCharCode(97+k++);
+ }
  $('nSolids').textContent=items.length+' normals';
  left.setAttribute('aria-label',mat[name].name+' with '+items.length+' normals. Arrow keys move the point.');
  const rows=['min','saddle','max','merge'].map(k=>{
@@ -1618,7 +1665,8 @@ function annotations(g,heat){
   pen(g,[o,at],colors[kind][0],related(i)?4.5:2.9,front?[]:[6,4]);
  }
  g.globalAlpha=1;
- const busy=[...list.map(b=>b.at),o],sqDist=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2;
+ const bare=name==='tetra10'?body.P.map((p,i)=>({p,ids:[i],i,at:vertices[i]})).filter(v=>(!heat||visible(v))&&!items.some(b=>b.ids.length===1&&b.ids[0]===v.i)):[];
+ const busy=[...list.map(b=>b.at),...bare.map(b=>b.at),o],sqDist=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2;
  function annotate(at,caption,color,r,angle){
   let win=-1e6,xy;
   for(let i=0;i<24;i++){
@@ -1634,15 +1682,20 @@ function annotations(g,heat){
   }
   if(xy){busy.push(xy);textAt(g,xy,caption,color,caption==='y'?23:19,true,true)}
  }
+ for(const v of bare){
+  if(focused<0||items[focused].ids.includes(v.i))annotate(v.at,'ABCD'[v.i],'#345c50',17,Math.atan2(v.at[1]-156,v.at[0]-270));
+ }
  for(const {at,front,kind,i,letter} of list){
   const [line,fill,rim]=colors[kind];
   if(related(i))dotAt(g,at,11,null,rim,2);
-  dotAt(g,at,7.3,'white',null);dotAt(g,at,5.8,front?fill:'white',rim,1.55);
+   const small=name==='tetra10' && (sqDist(at,o)<400 || list.some(b=>b.i!==i&&sqDist(b.at,at)<300));
+  dotAt(g,at,small?6.1:7.3,'white',null);dotAt(g,at,small?4.6:5.8,front?fill:'white',rim,1.55);
   if(!front)dotAt(g,at,2.9,fill,null);
   if(focused<0||related(i))annotate(at,letter,rim,18,Math.atan2(at[1]-o[1],at[0]-o[0]));
  }
  if(!heat){
-  dotAt(g,o,16,'#e6736330',null);dotAt(g,o,9.2,'#e67363','white',2.5);annotate(o,'y','#ac4537',24,-.93);
+  const tight=name==='tetra10' && list.some(b=>sqDist(b.at,o)<400);
+  dotAt(g,o,tight?9:16,'#e6736330',null);dotAt(g,o,tight?6.5:9.2,'#e67363','white',tight?1.7:2.5);annotate(o,'y','#ac4537',24,-.93);
  }
 }
 function paint(){
@@ -1760,6 +1813,7 @@ $('depth').oninput=()=>{
  const z=dot(point,W()),p=plus(point,W(),-z),c=chord(body,p,W());
  if(c){point=plus(p,W(),c[0]+(c[1]-c[0])*(+$('depth').value/1000));selected=-1;refresh(false)}
 };
+$('proof10').onclick=()=>{$('bound10').showModal();$('bound10').scrollTop=0};
 $('turn').onclick=()=>{orbit(PI,0);refresh()};
 $('home3').onclick=()=>choose(name);
 all('[data-distance]').forEach(b=>b.onclick=()=>{metric=+b.dataset.distance;refresh(false)});
@@ -1779,11 +1833,18 @@ function choose(next,i=0,keepCamera=false,settings=null){
   }
   metric=settings.get('metric')==='1'?1:2;
  }
+ $('proof10').hidden=name!=='tetra10';
  $('solidTitle').textContent=entry.name;$('probe3').textContent=entry.prompt;
  all('[data-solid]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.solid===name));
  $('choices3').replaceChildren();
- entry.positions.forEach(([s],idx)=>{
-  const b=document.createElement('button');b.textContent=s;b.onclick=()=>choose(name,idx,true);$('choices3').appendChild(b);
+ $('choices3').classList.toggle('regularPositions',name==='regular');
+ entry.positions.forEach(([s,point,label],idx)=>{
+  const b=document.createElement('button');b.textContent=s;
+  if(label){
+   const sub=document.createElement('small');sub.textContent=label;b.appendChild(sub);
+   b.setAttribute('aria-label',s+' · '+label);
+  }
+  b.onclick=()=>choose(name,idx,true);$('choices3').appendChild(b);
  });
  refresh();
 }
@@ -1828,6 +1889,8 @@ intercept('export',()=>{
 });
 function restore(){
  const p=new URLSearchParams(location.hash.slice(1));
+ // Open older tetrahedron links on the remaining nonregular example.
+ if(p.get('shape')==='tetrahedron'){p.set('shape','tetra10');p.delete('p');p.delete('view')}
  if(Object.hasOwn(mat,p.get('shape')))dimension(true,p);
  else if(!location.hash&&location.pathname.endsWith('/ConcurrentNormals-3D.html'))dimension(true);
  else dimension(false);
